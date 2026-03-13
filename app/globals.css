@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design Tokens
+   ============================================================ */
+
+:root {
+  /* Backgrounds */
+  --color-bg:             #0c0c10;
+  --color-surface:        #16161d;
+  --color-surface-high:   #1e1e28;
+
+  /* Borders */
+  --color-border:         #2a2a38;
+  --color-border-glow:    #3d3a6e;
+
+  /* Text */
+  --color-text-primary:   #eeeef5;
+  --color-text-secondary: #8080a0;
+  --color-text-tertiary:  #50506a;
+
+  /* Accent — purple-indigo */
+  --color-accent:              #7c6dfa;
+  --color-accent-dim:          #5a4ec4;
+  --color-accent-glow:         rgba(124, 109, 250, 0.18);
+  --color-accent-glow-strong:  rgba(124, 109, 250, 0.35);
+
+  /* Gradients */
+  --gradient-accent:  linear-gradient(135deg, #7c6dfa 0%, #a78bfa 50%, #c084fc 100%);
+  --gradient-surface: linear-gradient(180deg, #1e1e28 0%, #16161d 100%);
+
+  /* Semantic */
+  --color-success:      #4ade80;
+  --color-success-glow: rgba(74, 222, 128, 0.15);
+  --color-warning:      #f59e0b;
+  --color-danger:       #f87171;
+  --color-waiting:      #60a5fa;
+  --color-someday:      #94a3b8;
+
+  /* Priority */
+  --color-priority-high:   #f87171;
+  --color-priority-medium: #f59e0b;
+  --color-priority-low:    #4ade80;
+
+  /* Animation timing */
+  --duration-instant: 100ms;
+  --duration-fast:    200ms;
+  --duration-normal:  300ms;
+  --duration-slow:    500ms;
+  --duration-pulse:   2500ms;
+  --ease-out-expo:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring:      cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   Tailwind v4 theme mapping
+   ============================================================ */
+
+@theme inline {
+  /* Map design tokens into Tailwind utilities */
+  --color-bg:             var(--color-bg);
+  --color-surface:        var(--color-surface);
+  --color-surface-high:   var(--color-surface-high);
+  --color-border:         var(--color-border);
+  --color-border-glow:    var(--color-border-glow);
+  --color-text-primary:   var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary:  var(--color-text-tertiary);
+  --color-accent:         var(--color-accent);
+  --color-accent-dim:     var(--color-accent-dim);
+  --color-success:        var(--color-success);
+  --color-warning:        var(--color-warning);
+  --color-danger:         var(--color-danger);
+  --color-waiting:        var(--color-waiting);
+  --color-someday:        var(--color-someday);
+  --color-priority-high:   var(--color-priority-high);
+  --color-priority-medium: var(--color-priority-medium);
+  --color-priority-low:    var(--color-priority-low);
+
+  /* Typography */
+  --font-display: 'DM Sans', sans-serif;
+  --font-body:    'Inter', sans-serif;
+}
+
+/* ============================================================
+   Base styles
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  /* Use the Next.js font variable injected on <html> */
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+
+/* Dump button idle pulse */
+@keyframes dump-pulse {
+  0%, 100% {
+    box-shadow: 0 0 30px var(--color-accent-glow);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 55px var(--color-accent-glow-strong);
+    transform: scale(1.04);
+  }
+}
+
+/* Recording ring expansion */
+@keyframes record-ring {
+  0%   { box-shadow: 0 0 0 0px rgba(248, 113, 113, 0.5); }
+  100% { box-shadow: 0 0 0 20px rgba(248, 113, 113, 0); }
+}
+
+/* Task card entry */
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* Gradient text fade-in */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Task completion strikethrough — draws left to right */
+@keyframes strikethrough {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Bottom sheet slide up */
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* Task completion particle burst */
+@keyframes particle-burst {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+/* ============================================================
+   Utility classes
+   ============================================================ */
+
+/* Gradient text */
+.gradient-text {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-high) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+/* Frosted glass (bottom nav) */
+.glass {
+  background: rgba(12, 12, 16, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Dump button */
+.dump-btn-pulse {
+  animation: dump-pulse var(--duration-pulse) ease-in-out infinite;
+}
+
+/* Focused input glow */
+.input-glow:focus {
+  border-color: var(--color-border-glow);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+  outline: none;
+}
+
+/* Tap feedback */
+.tap-feedback:active {
+  transform: scale(0.98);
+  transition: transform var(--duration-instant) var(--ease-out-expo);
+}
+
+/* Card entry animation */
+.card-enter {
+  animation: card-enter var(--duration-normal) var(--ease-out-expo) both;
+}
+
+/* Tabular numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding for iOS */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pb-safe {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
